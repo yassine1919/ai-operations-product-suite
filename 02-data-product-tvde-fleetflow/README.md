@@ -73,4 +73,4 @@ Run the SQL scripts in the following order on any PostgreSQL 13+ instance:
 
 ## Dashboard
 
-![FleetFlow dashboard](screenshots/dashboard.png)
+![FleetFlow dashboard](screenshots/dashboard.svg)
