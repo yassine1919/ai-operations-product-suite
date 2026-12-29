@@ -1,30 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
-<rect width="1400" height="820" fill="#0d1b2a"/>
-<text x="60" y="85" font-family="Arial" font-size="42" font-weight="bold" fill="#ffffff">TP Copilot — Agent-Assist RAG KPI Dashboard</text>
-<text x="60" y="130" font-family="Arial" font-size="24" fill="#a0bed7">Hybrid RAG · multi-tenant isolation · EU AI Act governance · quantified targets</text>
-<rect x="60" y="175" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
-<text x="84" y="230" font-family="Arial" font-size="21" fill="#a0bed7">AHT</text>
-<text x="84" y="290" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">420s -&gt; 357s (-15%)</text>
-<rect x="390" y="175" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
-<text x="414" y="230" font-family="Arial" font-size="21" fill="#a0bed7">ACW</text>
-<text x="414" y="290" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">75s -&gt; 45s (-40%)</text>
-<rect x="720" y="175" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
-<text x="744" y="230" font-family="Arial" font-size="21" fill="#a0bed7">First Contact Res.</text>
-<text x="744" y="290" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">72.0% -&gt; 77.8%</text>
-<rect x="1050" y="175" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
-<text x="1074" y="230" font-family="Arial" font-size="21" fill="#a0bed7">QA Score</text>
-<text x="1074" y="290" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">&gt;= 94.0%</text>
-<rect x="60" y="395" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
-<text x="84" y="450" font-family="Arial" font-size="21" fill="#a0bed7">P95 Latency</text>
-<text x="84" y="510" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">&lt; 800 ms</text>
-<rect x="390" y="395" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
-<text x="414" y="450" font-family="Arial" font-size="21" fill="#a0bed7">Hallucination</text>
-<text x="414" y="510" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">&lt; 0.5%</text>
-<rect x="720" y="395" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
-<text x="744" y="450" font-family="Arial" font-size="21" fill="#a0bed7">Hit Rate@3</text>
-<text x="744" y="510" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">&gt;= 92%</text>
-<rect x="1050" y="395" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
-<text x="1074" y="450" font-family="Arial" font-size="21" fill="#a0bed7">UAT</text>
-<text x="1074" y="510" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">20 agents · 2 weeks</text>
-<text x="60" y="680" font-family="Arial" font-size="22" fill="#8cafcd">BRD/PRD · Jira epics &amp; Gherkin stories · Ragas evaluation · MoSCoW prioritisation</text>
-<text x="60" y="725" font-family="Arial" font-size="22" fill="#8cafcd">By Yassine Albouchi — AI Operations Product Suite</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#062a2a"/><stop offset="1" stop-color="#0b3d4a"/></linearGradient></defs>
+<rect width="1400" height="860" fill="url(#g)"/>
+<circle cx="1260" cy="90" r="150" fill="#14b8a6" opacity="0.14"/><circle cx="120" cy="780" r="190" fill="#2dd4bf" opacity="0.10"/>
+<text x="70" y="90" font-family="Arial" font-size="46" font-weight="bold" fill="#ffffff">TP Copilot</text>
+<text x="70" y="135" font-family="Arial" font-size="25" fill="#99f6e4">Agent-assist RAG for support operations · quantified impact targets</text>
+<text x="70" y="210" font-family="Arial" font-size="24" fill="#ccfbf1">Average Handle Time</text>
+<rect x="70" y="228" width="651" height="34" rx="9" fill="#475569"/><text x="736" y="253" font-family="Arial" font-size="22" fill="#cbd5e1">before 420s</text>
+<rect x="70" y="272" width="553" height="34" rx="9" fill="#14b8a6"/><text x="638" y="297" font-family="Arial" font-size="22" font-weight="bold" fill="#5eead4">target 357s (-15%)</text>
+<text x="70" y="355" font-family="Arial" font-size="24" fill="#ccfbf1">After-Call Work</text>
+<rect x="70" y="373" width="116" height="34" rx="9" fill="#475569"/><text x="201" y="398" font-family="Arial" font-size="22" fill="#cbd5e1">before 75s</text>
+<rect x="70" y="417" width="70" height="34" rx="9" fill="#14b8a6"/><text x="155" y="442" font-family="Arial" font-size="22" font-weight="bold" fill="#5eead4">target 45s (-40%)</text>
+<text x="70" y="500" font-family="Arial" font-size="24" fill="#ccfbf1">First Contact Resolution</text>
+<rect x="70" y="518" width="112" height="34" rx="9" fill="#475569"/><text x="197" y="543" font-family="Arial" font-size="22" fill="#cbd5e1">before 72%</text>
+<rect x="70" y="562" width="121" height="34" rx="9" fill="#14b8a6"/><text x="206" y="587" font-family="Arial" font-size="22" font-weight="bold" fill="#5eead4">target 77.8% (+5.8 pts)</text>
+<rect x="70" y="665" width="178" height="52" rx="26" fill="#0f766e"/><text x="92" y="699" font-family="Arial" font-size="21" fill="#ffffff">QA &gt;= 94%</text>
+<rect x="266" y="665" width="214" height="52" rx="26" fill="#0f766e"/><text x="288" y="699" font-family="Arial" font-size="21" fill="#ffffff">P95 &lt; 800 ms</text>
+<rect x="498" y="665" width="310" height="52" rx="26" fill="#0f766e"/><text x="520" y="699" font-family="Arial" font-size="21" fill="#ffffff">Hallucination &lt; 0.5%</text>
+<rect x="826" y="665" width="274" height="52" rx="26" fill="#0f766e"/><text x="848" y="699" font-family="Arial" font-size="21" fill="#ffffff">Hit Rate@3 &gt;= 92%</text>
+<rect x="1118" y="665" width="322" height="52" rx="26" fill="#0f766e"/><text x="1140" y="699" font-family="Arial" font-size="21" fill="#ffffff">UAT: 20 agents / 2 weeks</text>
+<text x="70" y="790" font-family="Arial" font-size="22" fill="#99f6e4">Hybrid retrieval · tenant isolation · EU AI Act governance</text></svg>
