@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+<rect width="1400" height="820" fill="#0d1b2a"/>
+<text x="60" y="85" font-family="Arial" font-size="42" font-weight="bold" fill="#ffffff">TP Copilot — Agent-Assist RAG KPI Dashboard</text>
+<text x="60" y="130" font-family="Arial" font-size="24" fill="#a0bed7">Hybrid RAG · multi-tenant isolation · EU AI Act governance · quantified targets</text>
+<rect x="60" y="175" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="84" y="230" font-family="Arial" font-size="21" fill="#a0bed7">AHT</text>
+<text x="84" y="290" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">420s → 357s (-15%)</text>
+<rect x="390" y="175" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="414" y="230" font-family="Arial" font-size="21" fill="#a0bed7">ACW</text>
+<text x="414" y="290" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">75s → 45s (-40%)</text>
+<rect x="720" y="175" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="744" y="230" font-family="Arial" font-size="21" fill="#a0bed7">First Contact Res.</text>
+<text x="744" y="290" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">72.0% → 77.8%</text>
+<rect x="1050" y="175" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="1074" y="230" font-family="Arial" font-size="21" fill="#a0bed7">QA Score</text>
+<text x="1074" y="290" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">≥ 94.0%</text>
+<rect x="60" y="395" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="84" y="450" font-family="Arial" font-size="21" fill="#a0bed7">P95 Latency</text>
+<text x="84" y="510" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">< 800 ms</text>
+<rect x="390" y="395" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="414" y="450" font-family="Arial" font-size="21" fill="#a0bed7">Hallucination</text>
+<text x="414" y="510" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">< 0.5%</text>
+<rect x="720" y="395" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="744" y="450" font-family="Arial" font-size="21" fill="#a0bed7">Hit Rate@3</text>
+<text x="744" y="510" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">≥ 92%</text>
+<rect x="1050" y="395" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="1074" y="450" font-family="Arial" font-size="21" fill="#a0bed7">UAT</text>
+<text x="1074" y="510" font-family="Arial" font-size="27" font-weight="bold" fill="#ffffff">20 agents · 2 weeks</text>
+<text x="60" y="680" font-family="Arial" font-size="22" fill="#8cafcd">BRD/PRD · Jira epics &amp; Gherkin stories · Ragas evaluation · MoSCoW prioritisation</text>
+<text x="60" y="725" font-family="Arial" font-size="22" fill="#8cafcd">By Yassine Albouchi — AI Operations Product Suite</text></svg>
