@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TVDE FleetFlow — Synthetic Operations Dashboard</title>
+  <style>
+    :root { --ink: #111827; --muted: #6B7280; --border: #D1D5DB; --surface: #F9FAFB; --bg: #FFFFFF; }
+    * { box-sizing: border-box; }
+    body { font-family: "Inter", "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); margin: 0; padding: 32px 24px; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    .sub { margin: 0; font-size: 13px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 28px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--ink); padding: 14px 16px; }
+    .card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+    .card-val { font-size: 20px; font-weight: 700; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin: 28px 0 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 20px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>TVDE FleetFlow — Synthetic Fleet P&amp;L &amp; Reconciliation</h1>
+      <p class="sub">Period: 2026-11-02 to 2026-11-29 (4 ISO Weeks) | Seed: 42 | Synthetic IDs Only</p>
+    </header>
+
+    <section class="grid">
+      <div class="card"><div class="card-label">Total Trips</div><div class="card-val">1680</div></div>
+      <div class="card"><div class="card-label">Net Fleet Revenue</div><div class="card-val">EUR 25,830.45</div></div>
+      <div class="card"><div class="card-label">Operator Net Margin</div><div class="card-val">EUR 9,431.67 (36.5%)</div></div>
+      <div class="card"><div class="card-label">Avg Hourly Earnings</div><div class="card-val">EUR 34.10/hr</div></div>
+      <div class="card"><div class="card-label">Discrepancies (&gt; EUR 0.05)</div><div class="card-val">2</div></div>
+    </section>
+
+    <h2>Monthly Fleet P&amp;L Breakdown</h2>
+    <table>
+      <tr><th>Line Item</th><th>Amount (EUR)</th></tr>
+      <tr><td>Gross Passenger Fares</td><td>EUR 32,217.53</td></tr>
+      <tr><td>Platform Commissions (Uber / Bolt)</td><td>-EUR 8,054.36</td></tr>
+      <tr><td><strong>Net Fleet Revenue (incl. Tips &amp; Toll Reimb.)</strong></td><td><strong>EUR 25,830.45</strong></td></tr>
+      <tr><td>Driver Net Payouts</td><td>-EUR 10,283.30</td></tr>
+      <tr><td>Fuel &amp; EV Charging (Prio)</td><td>-EUR 5,032.62</td></tr>
+      <tr><td>Deadhead Via Verde Tolls (Fleet Absorbed)</td><td>-EUR 170.66</td></tr>
+      <tr><td>Maintenance &amp; Car Wash (Auchan)</td><td>-EUR 912.20</td></tr>
+      <tr><td><strong>Operator Net Margin</strong></td><td><strong>EUR 9,431.67</strong></td></tr>
+    </table>
+
+    <h2>Flagged Settlement Discrepancies (&gt; EUR 0.05)</h2>
+    <table>
+      <tr><th>ISO Week</th><th>Driver ID</th><th>Variance</th><th>Reason Code</th></tr>
+      <tr><td>2026-W45</td><td>driver_005</td><td>EUR 2.15</td><td>TOLL_PASS_THROUGH_MISMATCH</td></tr>
+<tr><td>2026-W45</td><td>driver_015</td><td>EUR 1.50</td><td>PLATFORM_PAYOUT_VARIANCE</td></tr>
+    </table>
+
+    <h2>Top Drivers by Net Revenue</h2>
+    <table>
+      <tr><th>Driver ID</th><th>Model</th><th>Trips</th><th>Net Revenue</th><th>Driver Pay</th><th>Operator Margin</th></tr>
+      <tr><td>driver_004</td><td>COMMISSION_SPLIT</td><td>112</td><td>EUR 1860.83</td><td>EUR 825.15</td><td>EUR 447.63</td></tr>
+<tr><td>driver_008</td><td>COMMISSION_SPLIT</td><td>112</td><td>EUR 1781.11</td><td>EUR 990.89</td><td>EUR 545.97</td></tr>
+<tr><td>driver_007</td><td>COMMISSION_SPLIT</td><td>112</td><td>EUR 1765.94</td><td>EUR 714.12</td><td>EUR 398.90</td></tr>
+<tr><td>driver_003</td><td>COMMISSION_SPLIT</td><td>112</td><td>EUR 1754.46</td><td>EUR 879.39</td><td>EUR 490.56</td></tr>
+<tr><td>driver_011</td><td>FIXED_LEASE</td><td>112</td><td>EUR 1740.48</td><td>EUR 597.64</td><td>EUR 942.00</td></tr>
+<tr><td>driver_015</td><td>FIXED_LEASE</td><td>112</td><td>EUR 1731.74</td><td>EUR 462.93</td><td>EUR 884.30</td></tr>
+<tr><td>driver_010</td><td>COMMISSION_SPLIT</td><td>112</td><td>EUR 1719.61</td><td>EUR 731.89</td><td>EUR 386.06</td></tr>
+<tr><td>driver_009</td><td>COMMISSION_SPLIT</td><td>112</td><td>EUR 1716.32</td><td>EUR 660.82</td><td>EUR 402.55</td></tr>
+    </table>
+
+    <h2>Top Vehicles by Net Revenue</h2>
+    <table>
+      <tr><th>Vehicle ID</th><th>Plate</th><th>Fuel</th><th>Trips</th><th>Distance</th><th>Net Revenue</th></tr>
+      <tr><td>vehicle_003</td><td>AA-03-SYN</td><td>DIESEL</td><td>224</td><td>3034.7 km</td><td>EUR 3486.20</td></tr>
+<tr><td>vehicle_001</td><td>AA-01-SYN</td><td>HYBRID</td><td>224</td><td>3002.6 km</td><td>EUR 3352.00</td></tr>
+<tr><td>vehicle_002</td><td>AA-02-SYN</td><td>EV</td><td>224</td><td>3010.3 km</td><td>EUR 3322.88</td></tr>
+<tr><td>vehicle_004</td><td>AA-04-SYN</td><td>HYBRID</td><td>112</td><td>1558.4 km</td><td>EUR 1860.83</td></tr>
+<tr><td>vehicle_008</td><td>AA-08-SYN</td><td>EV</td><td>112</td><td>1595.5 km</td><td>EUR 1781.11</td></tr>
+<tr><td>vehicle_007</td><td>AA-07-SYN</td><td>HYBRID</td><td>112</td><td>1490.6 km</td><td>EUR 1765.94</td></tr>
+<tr><td>vehicle_011</td><td>AA-11-SYN</td><td>EV</td><td>112</td><td>1517.0 km</td><td>EUR 1740.48</td></tr>
+<tr><td>vehicle_010</td><td>AA-10-SYN</td><td>HYBRID</td><td>112</td><td>1570.6 km</td><td>EUR 1719.61</td></tr>
+    </table>
+  </div>
+</body>
+</html>

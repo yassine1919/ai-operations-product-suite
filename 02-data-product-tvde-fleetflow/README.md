@@ -68,3 +68,9 @@ Run the SQL scripts in the following order on any PostgreSQL 13+ instance:
 | **Reconciliation Logic** | Settlement math, Via Verde pass-through matching, discrepancy flagging (`> EUR 0.05`) & reason codes. | [sql/04_reconciliation_logic.sql](./sql/04_reconciliation_logic.sql) |
 | **Data Quality Contracts** | Executable SQL assertions for nulls, positive amounts, referential integrity, and `< 24h` freshness SLA. | [sql/05_data_quality_contracts.sql](./sql/05_data_quality_contracts.sql) |
 | **Power BI & DAX Measures** | Semantic model DAX measures for revenue, costs, utilization, margin %, and reconciliation health. | [docs/powerbi-dax-measures.md](./docs/powerbi-dax-measures.md) |
+| **Working Prototype (`app/`)** | Runnable Python stdlib + SQLite ELT pipeline, synthetic generator, HTML dashboard, and run evidence. | [app/RUN_EVIDENCE.md](./app/RUN_EVIDENCE.md) |
+| **Business Case** | Portuguese TVDE market sizing, target segments, SaaS pricing tiers, ROI hypotheses, GTM & risks. | [docs/business-case.md](./docs/business-case.md) |
+
+## Dashboard
+
+![FleetFlow dashboard](screenshots/dashboard.png)
