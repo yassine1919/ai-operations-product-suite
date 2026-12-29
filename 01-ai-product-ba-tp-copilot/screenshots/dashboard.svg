@@ -1,21 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#062a2a"/><stop offset="1" stop-color="#0b3d4a"/></linearGradient></defs>
-<rect width="1400" height="860" fill="url(#g)"/>
-<circle cx="1260" cy="90" r="150" fill="#14b8a6" opacity="0.14"/><circle cx="120" cy="780" r="190" fill="#2dd4bf" opacity="0.10"/>
-<text x="70" y="90" font-family="Arial" font-size="46" font-weight="bold" fill="#ffffff">TP Copilot</text>
-<text x="70" y="135" font-family="Arial" font-size="25" fill="#99f6e4">Agent-assist RAG for support operations · quantified impact targets</text>
-<text x="70" y="210" font-family="Arial" font-size="24" fill="#ccfbf1">Average Handle Time</text>
-<rect x="70" y="228" width="651" height="34" rx="9" fill="#475569"/><text x="736" y="253" font-family="Arial" font-size="22" fill="#cbd5e1">before 420s</text>
-<rect x="70" y="272" width="553" height="34" rx="9" fill="#14b8a6"/><text x="638" y="297" font-family="Arial" font-size="22" font-weight="bold" fill="#5eead4">target 357s (-15%)</text>
-<text x="70" y="355" font-family="Arial" font-size="24" fill="#ccfbf1">After-Call Work</text>
-<rect x="70" y="373" width="116" height="34" rx="9" fill="#475569"/><text x="201" y="398" font-family="Arial" font-size="22" fill="#cbd5e1">before 75s</text>
-<rect x="70" y="417" width="70" height="34" rx="9" fill="#14b8a6"/><text x="155" y="442" font-family="Arial" font-size="22" font-weight="bold" fill="#5eead4">target 45s (-40%)</text>
-<text x="70" y="500" font-family="Arial" font-size="24" fill="#ccfbf1">First Contact Resolution</text>
-<rect x="70" y="518" width="112" height="34" rx="9" fill="#475569"/><text x="197" y="543" font-family="Arial" font-size="22" fill="#cbd5e1">before 72%</text>
-<rect x="70" y="562" width="121" height="34" rx="9" fill="#14b8a6"/><text x="206" y="587" font-family="Arial" font-size="22" font-weight="bold" fill="#5eead4">target 77.8% (+5.8 pts)</text>
-<rect x="70" y="665" width="178" height="52" rx="26" fill="#0f766e"/><text x="92" y="699" font-family="Arial" font-size="21" fill="#ffffff">QA &gt;= 94%</text>
-<rect x="266" y="665" width="214" height="52" rx="26" fill="#0f766e"/><text x="288" y="699" font-family="Arial" font-size="21" fill="#ffffff">P95 &lt; 800 ms</text>
-<rect x="498" y="665" width="310" height="52" rx="26" fill="#0f766e"/><text x="520" y="699" font-family="Arial" font-size="21" fill="#ffffff">Hallucination &lt; 0.5%</text>
-<rect x="826" y="665" width="274" height="52" rx="26" fill="#0f766e"/><text x="848" y="699" font-family="Arial" font-size="21" fill="#ffffff">Hit Rate@3 &gt;= 92%</text>
-<rect x="1118" y="665" width="322" height="52" rx="26" fill="#0f766e"/><text x="1140" y="699" font-family="Arial" font-size="21" fill="#ffffff">UAT: 20 agents / 2 weeks</text>
-<text x="70" y="790" font-family="Arial" font-size="22" fill="#99f6e4">Hybrid retrieval · tenant isolation · EU AI Act governance</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="1152" height="84" rx="6" fill="#0F172A"/>
+  <text x="48" y="60" fill="#FFFFFF" font-size="22" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">TP COPILOT — WORKFLOW ORCHESTRATION &amp; RAG EVALUATION</text>
+  <text x="48" y="86" fill="#5EEAD4" font-size="12" font-family="monospace">40 Synthetic SOPs | BM25 + Confidence Gate + PII Redaction + HITL Escalation Queue | Seed: 42</text>
+
+  <!-- KPI Cards -->
+  <rect x="24" y="128" width="218" height="106" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="24" y="128" width="218" height="4" rx="2" fill="#0D9488"/>
+  <text x="40" y="156" fill="#475569" font-size="11" font-family="Segoe UI, Arial, sans-serif">HIT RATE @ 3</text>
+  <text x="40" y="194" fill="#0F172A" font-size="28" font-weight="bold" font-family="monospace">100.0%</text>
+  <text x="40" y="216" fill="#0D9488" font-size="11" font-family="monospace">MRR: 1.000 (n=26)</text>
+
+  <rect x="257" y="128" width="218" height="106" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="257" y="128" width="218" height="4" rx="2" fill="#4F46E5"/>
+  <text x="273" y="156" fill="#475569" font-size="11" font-family="Segoe UI, Arial, sans-serif">ESCALATION PRECISION</text>
+  <text x="273" y="194" fill="#0F172A" font-size="28" font-weight="bold" font-family="monospace">100.0%</text>
+  <text x="273" y="216" fill="#4F46E5" font-size="11" font-family="monospace">3 cases escalated</text>
+
+  <rect x="490" y="128" width="218" height="106" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="490" y="128" width="218" height="4" rx="2" fill="#0D9488"/>
+  <text x="506" y="156" fill="#475569" font-size="11" font-family="Segoe UI, Arial, sans-serif">CITATION COMPLIANCE</text>
+  <text x="506" y="194" fill="#0F172A" font-size="28" font-weight="bold" font-family="monospace">100.0%</text>
+  <text x="506" y="216" fill="#0D9488" font-size="11" font-family="monospace">Uncited answers: 0.0%</text>
+
+  <rect x="723" y="128" width="218" height="106" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="723" y="128" width="218" height="4" rx="2" fill="#0284C7"/>
+  <text x="739" y="156" fill="#475569" font-size="11" font-family="Segoe UI, Arial, sans-serif">P95 ORCHESTRATION LATENCY</text>
+  <text x="739" y="194" fill="#0F172A" font-size="28" font-weight="bold" font-family="monospace">0.48 ms</text>
+  <text x="739" y="216" fill="#475569" font-size="11" font-family="monospace">Mean: 0.45 ms</text>
+
+  <rect x="956" y="128" width="220" height="106" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="956" y="128" width="220" height="4" rx="2" fill="#DC2626"/>
+  <text x="972" y="156" fill="#475569" font-size="11" font-family="Segoe UI, Arial, sans-serif">PII / PCI REDACTIONS</text>
+  <text x="972" y="194" fill="#0F172A" font-size="28" font-weight="bold" font-family="monospace">4</text>
+  <text x="972" y="216" fill="#DC2626" font-size="11" font-family="monospace">3 learning-loop items</text>
+
+  <!-- Routing Distribution Panel -->
+  <rect x="24" y="256" width="760" height="360" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="48" y="290" fill="#0F172A" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">WORKFLOW ROUTING DISTRIBUTION (n=30 TEST CASES)</text>
+  <text x="48" y="348" fill="#0F172A" font-size="12" font-family="monospace">ANSWER_SOLUTION_A</text><rect x="300" y="330" width="420" height="24" rx="4" fill="#0D9488"/><text x="730" y="347" fill="#0F172A" font-size="12" font-weight="bold" font-family="monospace">26</text><text x="48" y="402" fill="#0F172A" font-size="12" font-family="monospace">ESCALATE_CHANNEL</text><rect x="300" y="384" width="48" height="24" rx="4" fill="#0D9488"/><text x="358" y="401" fill="#0F172A" font-size="12" font-weight="bold" font-family="monospace">3</text><text x="48" y="456" fill="#0F172A" font-size="12" font-family="monospace">ANSWER_SOLUTION_B</text><rect x="300" y="438" width="16" height="24" rx="4" fill="#0D9488"/><text x="326" y="455" fill="#0F172A" font-size="12" font-weight="bold" font-family="monospace">1</text>
+
+  <!-- Architecture Guardrails Panel -->
+  <rect x="804" y="256" width="372" height="360" rx="6" fill="#0F172A"/>
+  <text x="828" y="290" fill="#5EEAD4" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">ORCHESTRATION GUARDRAILS</text>
+  <text x="828" y="330" fill="#E2E8F0" font-size="12" font-family="monospace">1. Pre-Retrieval PII/PCI Masking</text>
+  <text x="828" y="362" fill="#E2E8F0" font-size="12" font-family="monospace">2. Past-Escalation Reuse Check</text>
+  <text x="828" y="394" fill="#E2E8F0" font-size="12" font-family="monospace">3. Solution A -> Solution B Fallback</text>
+  <text x="828" y="426" fill="#E2E8F0" font-size="12" font-family="monospace">4. Supervisor Access-Level Gate</text>
+  <text x="828" y="458" fill="#E2E8F0" font-size="12" font-family="monospace">5. Mandatory [SOP-XXX] Citations</text>
+  <text x="828" y="490" fill="#E2E8F0" font-size="12" font-family="monospace">6. Completeness-Checked Escalation</text>
+  <text x="828" y="522" fill="#E2E8F0" font-size="12" font-family="monospace">7. JSONL Audit Trail &amp; Learning Loop</text>
+
+  <rect x="24" y="636" width="1152" height="60" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="48" y="671" fill="#475569" font-size="12" font-family="monospace">Generated by app/report.py from synthetic evaluation runs (KnowledgeAdapter | ScreenshotOCRAdapter | ChannelAdapter)</text>
+</svg>

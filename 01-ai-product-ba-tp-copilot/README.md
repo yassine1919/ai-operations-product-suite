@@ -51,7 +51,11 @@ Frontline Tier-1 support agents in high-volume BPO environments face severe cogn
 | **Evaluation Metrics & UAT** | Offline retrieval/Ragas metrics, online KPIs, and 20-agent / 2-week UAT pilot plan with QA sign-off gates. | [docs/evaluation-metrics.md](./docs/evaluation-metrics.md) |
 | **EU AI Act Governance** | Risk classification, workplace emotion/scoring boundaries, bias auditing, HITL override, data lineage & logging. | [docs/eu-ai-act-governance.md](./docs/eu-ai-act-governance.md) |
 | **System Architecture Diagram** | End-to-end Mermaid flowchart from CCaaS stream to Agent UI & CRM integration. | [diagrams/architecture.mmd](./diagrams/architecture.mmd) |
+| **Workflow Orchestration (`app/`)** | Runnable Python stdlib prototype (40 SOPs, BM25, PII redaction, Solution A/B, HITL escalation). | [app/RUN_EVIDENCE.md](./app/RUN_EVIDENCE.md) |
+| **Orchestration Dashboard Capture** | Visual capture of the 30-case evaluation & workflow routing dashboard. | [screenshots/dashboard.svg](./screenshots/dashboard.svg) |
 
-## Dashboard
+---
 
-![TP Copilot dashboard](screenshots/dashboard.svg)
+## 5. Orchestration Prototype Capture
+
+![TP Copilot Orchestration Dashboard](./screenshots/dashboard.svg)

@@ -1,0 +1,120 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "synthetic": true,
+    "domain": "Generic Digital Ads Support Operations"
+  },
+  "prompt_library": [
+    {
+      "prompt_id": "PRM-01",
+      "category": "BILLING_THRESHOLD",
+      "title": "Explain Postpay Threshold Progression",
+      "template": "Summarize the current billing threshold tier, explain why automatic charges trigger when the threshold is reached, and outline the next tier unlock condition."
+    },
+    {
+      "prompt_id": "PRM-02",
+      "category": "PIXEL_DEDUP",
+      "title": "4-Step Pixel & CAPI Deduplication Trace",
+      "template": "Request Event Name, Event ID, and Pixel ID from the advertiser's payload; verify matching event_id across browser Pixel and server CAPI within the deduplication window."
+    },
+    {
+      "prompt_id": "PRM-03",
+      "category": "CAMPAIGN_DELIVERY",
+      "title": "Diagnose Zero-Impression Ad Group",
+      "template": "Check budget cap, bid competitiveness, audience size, and review status; confirm whether a recent Legal/Brand edit paused delivery."
+    },
+    {
+      "prompt_id": "PRM-04",
+      "category": "POLICY_APPEAL",
+      "title": "Single-Appeal Policy Guidance",
+      "template": "Confirm the specific policy rejection category, verify whether an appeal was already submitted (single-appeal rule), and provide compliant remediation steps."
+    },
+    {
+      "prompt_id": "PRM-05",
+      "category": "ACCOUNT_VERIFICATION",
+      "title": "Business Hub Ownership & Verification",
+      "template": "Verify domain ownership, business registration document clarity, and admin role assignment without requesting passwords or sensitive credentials."
+    },
+    {
+      "prompt_id": "PRM-06",
+      "category": "CONVERSION_TRACKING",
+      "title": "Reporting Lag vs. Attribution Discrepancy",
+      "template": "Clarify standard 7-8 hour spend reporting lag versus 15-minute click updates, and confirm attribution window alignment."
+    }
+  ],
+  "past_escalations": [
+    {
+      "esc_id": "ESC-101",
+      "category": "BILLING_THRESHOLD",
+      "summary": "Invoiced postpaid account hitting daily spend cap early due to timezone mismatch UTC vs local.",
+      "proven_solution": "Align ad account billing timezone reference in reporting and confirm daily cap resets at account midnight."
+    },
+    {
+      "esc_id": "ESC-102",
+      "category": "PIXEL_DEDUP",
+      "summary": "Purchase events double-counted when browser pixel fires without event_id matching server CAPI.",
+      "proven_solution": "Enforce identical UUID event_id generation on client datalayer and pass to CAPI endpoint."
+    },
+    {
+      "esc_id": "ESC-103",
+      "category": "ACCOUNT_VERIFICATION",
+      "summary": "Business Hub claim stuck in pending after legal entity name edit.",
+      "proven_solution": "Trigger manual re-verification queue with updated registration PDF; advise 24-48h SLA."
+    },
+    {
+      "esc_id": "ESC-104",
+      "category": "CAMPAIGN_DELIVERY",
+      "summary": "Conversion-optimized campaign objective locked after launch.",
+      "proven_solution": "Explain optimization goal immutability post-launch and guide advertiser to duplicate ad group with target goal."
+    }
+  ],
+  "sops": [
+    {"sop_id": "SOP-001", "category": "BILLING_THRESHOLD", "title": "Postpay Billing Threshold Progression", "keywords": "threshold 25 50 100 200 postpay charge invoice", "solution_a": "Verify paid invoice history; explain automatic progression ($25 -> $50 -> $100 -> $200) after clean settled invoices.", "solution_b": "Check for failed payment retry that reset threshold progression and guide card re-authorization.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-002", "category": "BILLING_THRESHOLD", "title": "Invoiced Postpaid Daily Spend Cap", "keywords": "invoiced postpaid daily spend cap limit credit line", "solution_a": "Confirm monthly invoicing credit line status and check active daily spend cap in billing settings.", "solution_b": "Submit credit-line cap increase request with finance approval.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-003", "category": "BILLING_THRESHOLD", "title": "Declined Card Retry & Grace Window", "keywords": "declined card payment failed retry grace period", "solution_a": "Advise updating backup payment method and triggering manual balance settlement.", "solution_b": "Check bank 3DS challenge block via screenshot-OCR of error banner.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-004", "category": "BILLING_THRESHOLD", "title": "Duplicate Authorization Hold Explanation", "keywords": "pending authorization duplicate charge bank statement", "solution_a": "Distinguish temporary pre-authorization hold from settled invoice ID in billing ledger.", "solution_b": "Provide transaction reference IDs for bank release (3-5 business days).", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-005", "category": "BILLING_THRESHOLD", "title": "VAT Tax ID Invoice Correction", "keywords": "vat tax id invoice billing address pdf", "solution_a": "Verify tax ID format in Business Hub and regenerate future invoice template.", "solution_b": "Route historical credit-note reissue request to Billing Ops.", "access_level": "T1_AGENT"},
+
+    {"sop_id": "SOP-006", "category": "PIXEL_DEDUP", "title": "Pixel and CAPI Event Deduplication", "keywords": "pixel capi deduplication event_id event name double counting", "solution_a": "Run 4-step trace: verify Pixel ID, Event Name, Event ID match, and 48h deduplication window.", "solution_b": "Inspect browser network tag firing order via screenshot-OCR of tag helper.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-007", "category": "PIXEL_DEDUP", "title": "Missing Server CAPI Purchase Payload", "keywords": "capi server event missing purchase webhook", "solution_a": "Confirm CAPI endpoint returns HTTP 200 and verify access token validity without viewing raw secret.", "solution_b": "Test payload schema using Event Testing tool with synthetic test_event_code.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-008", "category": "PIXEL_DEDUP", "title": "Pixel Firing on Wrong Funnel Step", "keywords": "pixel firing pageview lead checkout wrong step", "solution_a": "Audit URL trigger rules in tag manager so Purchase fires only on order confirmation.", "solution_b": "Switch trigger from DOM-ready to explicit datalayer push event.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-009", "category": "PIXEL_DEDUP", "title": "Cross-Domain Checkout Session Loss", "keywords": "cross domain checkout redirect attribution lost", "solution_a": "Enable linker parameters across primary domain and third-party checkout subdomain.", "solution_b": "Move purchase confirmation event to server-side CAPI.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-010", "category": "PIXEL_DEDUP", "title": "Low Event Match Quality Score", "keywords": "match quality emq hashed email phone", "solution_a": "Ensure SHA-256 normalized email/phone parameters are passed in CAPI user_data.", "solution_b": "Verify lowercase trimming prior to hashing.", "access_level": "T1_AGENT"},
+
+    {"sop_id": "SOP-011", "category": "CAMPAIGN_DELIVERY", "title": "Zero Impressions After Launch", "keywords": "zero impressions not delivering campaign learning", "solution_a": "Verify campaign, ad group, and ad are all active; check bid floor and audience size.", "solution_b": "Broaden contextual hints and raise daily budget above minimum threshold.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-012", "category": "CAMPAIGN_DELIVERY", "title": "Immutable Conversion Objective Post-Launch", "keywords": "immutable conversion objective edit goal locked", "solution_a": "Explain that conversion-optimized goals are immutable post-launch; duplicate ad group with new goal.", "solution_b": "Pause legacy ad group and migrate contextual hints to new ad group.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-013", "category": "CAMPAIGN_DELIVERY", "title": "Legal or Brand Name Edit Pauses Delivery", "keywords": "legal brand name edit paused review", "solution_a": "Confirm Legal/Brand Name edit triggered mandatory compliance re-review (24h SLA).", "solution_b": "Verify supporting business document matches updated brand name.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-014", "category": "CAMPAIGN_DELIVERY", "title": "Budget Pacing Underspend Diagnostics", "keywords": "underspend pacing budget not spending", "solution_a": "Check narrow contextual hints or restrictive dayparting schedule.", "solution_b": "Switch from manual bid cap to automated pacing for 48h.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-015", "category": "CAMPAIGN_DELIVERY", "title": "Ad Group Contextual Hints Optimization", "keywords": "contextual hints targeting broad narrow", "solution_a": "Review contextual hint relevance and remove mutually exclusive negative keywords.", "solution_b": "Consolidate fragmented ad groups to exit learning phase faster.", "access_level": "T1_AGENT"},
+
+    {"sop_id": "SOP-016", "category": "POLICY_APPEAL", "title": "Single-Appeal Rule Enforcement", "keywords": "appeal rejected policy single appeal rule", "solution_a": "Check appeal history; enforce single-appeal rule and explain final decision if already appealed.", "solution_b": "If eligible for first appeal, guide advertiser to fix landing page before submitting.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-017", "category": "POLICY_APPEAL", "title": "Misleading Claims Creative Rejection", "keywords": "creative rejected misleading claims exaggeration", "solution_a": "Identify unsupported superlative or guarantee in ad copy and request compliant revision.", "solution_b": "Verify disclaimer visibility on destination landing page.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-018", "category": "POLICY_APPEAL", "title": "Restricted Financial Product Certification", "keywords": "financial product crypto loan certification policy", "solution_a": "Confirm regional license requirement and direct advertiser to certification form.", "solution_b": "Pause non-certified ad groups in restricted geographies.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-019", "category": "POLICY_APPEAL", "title": "Broken Landing Page Destination Error", "keywords": "destination not working 404 landing page", "solution_a": "Test public HTTP 200 reachability and remove geo-blocks on crawler user-agent.", "solution_b": "Replace redirect URL with canonical HTTPS destination.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-020", "category": "POLICY_APPEAL", "title": "Account Suspension Triage", "keywords": "account suspended disabled circumvention", "solution_a": "Verify suspension reason code; do not promise reinstatement; route eligible first appeal.", "solution_b": "Check for linked suspended Business Hub assets.", "access_level": "SUPERVISOR"},
+
+    {"sop_id": "SOP-021", "category": "ACCOUNT_VERIFICATION", "title": "Business Hub Claim & Ownership Flow", "keywords": "business hub claim ownership admin invite", "solution_a": "Verify primary domain DNS TXT record and confirm admin email invitation.", "solution_b": "Collect screenshot-OCR of domain registrar error for manual ownership review.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-022", "category": "ACCOUNT_VERIFICATION", "title": "Identity Verification Document Rejection", "keywords": "id verification rejected blurry expired document", "solution_a": "Check rejection reason (glare, expired ID, mismatch) and request clear re-upload via secure portal.", "solution_b": "Confirm single-appeal rule if identity verification was permanently rejected.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-023", "category": "ACCOUNT_VERIFICATION", "title": "Two-Factor Authentication Lockout", "keywords": "2fa mfa locked out authenticator recovery", "solution_a": "Guide user to backup recovery codes or organization admin 2FA reset.", "solution_b": "Escalate verified domain owner lockout to Identity Ops.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-024", "category": "ACCOUNT_VERIFICATION", "title": "Role Permission Matrix (Admin vs Analyst)", "keywords": "permissions role admin analyst billing access", "solution_a": "Explain least-privilege role tiers; Billing Admin required for payment edits.", "solution_b": "Have existing Business Hub Admin upgrade user role.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-025", "category": "ACCOUNT_VERIFICATION", "title": "PII & Credential Redaction Policy", "keywords": "password card cvv api key pii security", "solution_a": "Never collect passwords, full PANs, CVVs, or API keys; redact immediately if shared.", "solution_b": "Use masked last-4 digits and invoice IDs only.", "access_level": "T1_AGENT"},
+
+    {"sop_id": "SOP-026", "category": "CONVERSION_TRACKING", "title": "Spend Lag vs Click Refresh Cadence", "keywords": "spend lag 7 8 hours click 15 minutes reporting", "solution_a": "Explain normal 7-8 hour spend aggregation lag vs 15-minute click metric updates.", "solution_b": "Re-check dashboard after 8-hour window before logging bug.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-027", "category": "CONVERSION_TRACKING", "title": "Attribution Window Mismatch (7d vs 1d)", "keywords": "attribution window 7 day 1 day view click", "solution_a": "Align ad platform attribution window with internal analytics report comparison.", "solution_b": "Export raw click timestamp sample to compare view-through inflation.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-028", "category": "CONVERSION_TRACKING", "title": "UTM Parameter Stripping on Redirect", "keywords": "utm parameters stripped redirect analytics", "solution_a": "Verify destination server preserves query string parameters across 301/302 redirects.", "solution_b": "Move tracking parameters to final canonical URL.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-029", "category": "CONVERSION_TRACKING", "title": "Offline Conversion Upload Schema", "keywords": "offline conversion csv upload timestamp currency", "solution_a": "Validate ISO-8601 UTC timestamp and 3-letter ISO currency code in upload template.", "solution_b": "Filter out rows older than 90-day attribution lookback.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-030", "category": "CONVERSION_TRACKING", "title": "ROAS Calculation Discrepancy", "keywords": "roas revenue value currency mismatch", "solution_a": "Check whether pixel value is passed in cents vs decimal currency units.", "solution_b": "Confirm tax/shipping exclusion rules match advertiser expectation.", "access_level": "T1_AGENT"},
+
+    {"sop_id": "SOP-031", "category": "CREATIVE_REVIEW", "title": "Image Aspect Ratio & Safe Zones", "keywords": "creative aspect ratio cropped text overlay", "solution_a": "Confirm 1:1 or 4:5 aspect ratio and keep text inside central 80% safe zone.", "solution_b": "Re-upload uncompressed PNG/JPG asset.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-032", "category": "CREATIVE_REVIEW", "title": "Video Codec & Audio Loudness Rejection", "keywords": "video upload codec mp4 audio loudness", "solution_a": "Re-encode video to H.264 MP4 with AAC audio and -14 LUFS loudness.", "solution_b": "Trim duration under platform maximum limit.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-033", "category": "CREATIVE_REVIEW", "title": "Dynamic Product Feed Sync Failure", "keywords": "catalog feed sync error sku price mismatch", "solution_a": "Check scheduled feed URL HTTP status and required price/availability columns.", "solution_b": "Validate UTF-8 encoding and remove duplicate item IDs.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-034", "category": "CREATIVE_REVIEW", "title": "Stuck In-Review Status (> 24 Hours)", "keywords": "stuck in review pending 24 hours creative", "solution_a": "Confirm submission timestamp exceeds 24h SLA; duplicate ad to refresh review queue.", "solution_b": "Escalate persistent > 48h stuck ad ID to Policy Review Queue.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-035", "category": "CREATIVE_REVIEW", "title": "Trademark Usage Authorization", "keywords": "trademark brand logo authorization", "solution_a": "Request brand owner authorization letter before approving third-party trademark.", "solution_b": "Remove trademarked term from headline.", "access_level": "T1_AGENT"},
+
+    {"sop_id": "SOP-036", "category": "PAYMENT_METHOD", "title": "Prepay vs Postpay Switching Rules", "keywords": "switch prepay postpay payment method", "solution_a": "Explain that prepay-to-postpay migration requires zero balance and eligibility check.", "solution_b": "Create new postpay billing profile if legacy prepay is locked.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-037", "category": "PAYMENT_METHOD", "title": "SEPA Direct Debit Mandate Delay", "keywords": "sepa direct debit mandate pending bank", "solution_a": "Inform advertiser SEPA mandate verification takes 2-3 banking days.", "solution_b": "Add temporary credit card to avoid campaign pause.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-038", "category": "PAYMENT_METHOD", "title": "Currency Mismatch on Ad Account", "keywords": "currency mismatch eur usd change billing", "solution_a": "Explain ad account currency is immutable after creation.", "solution_b": "Guide creation of new ad account in target currency.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-039", "category": "PAYMENT_METHOD", "title": "Promo Credit Coupon Not Applying", "keywords": "promo coupon credit expired threshold", "solution_a": "Verify minimum spend requirement and expiration window of promotional code.", "solution_b": "Confirm code was redeemed within 14 days of account creation.", "access_level": "T1_AGENT"},
+    {"sop_id": "SOP-040", "category": "PAYMENT_METHOD", "title": "Refund Request for Unused Prepay Balance", "keywords": "refund unused prepay balance close account", "solution_a": "Verify zero active campaigns and initiate refund to original payment method (5-10 days).", "solution_b": "Escalate closed-card refund to Finance Payout Ops.", "access_level": "SUPERVISOR"}
+  ]
+}
