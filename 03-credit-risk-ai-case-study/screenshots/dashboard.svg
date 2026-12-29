@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+<rect width="1400" height="820" fill="#0d1b2a"/>
+<text x="60" y="85" font-family="Arial" font-size="42" font-weight="bold" fill="#ffffff">Credit Risk AI — Test Set Dashboard</text>
+<text x="60" y="130" font-family="Arial" font-size="24" fill="#a0bed7">Synthetic data · seed 42 · 2,000 applicants · interpretable logistic model · EU AI Act governance</text>
+<rect x="60" y="175" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="84" y="230" font-family="Arial" font-size="21" fill="#a0bed7">ROC-AUC</text>
+<text x="84" y="290" font-family="Arial" font-size="29" font-weight="bold" fill="#ffffff">0.8449</text>
+<rect x="390" y="175" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="414" y="230" font-family="Arial" font-size="21" fill="#a0bed7">KS / Gini</text>
+<text x="414" y="290" font-family="Arial" font-size="29" font-weight="bold" fill="#ffffff">0.5837 / 0.6897</text>
+<rect x="720" y="175" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="744" y="230" font-family="Arial" font-size="21" fill="#a0bed7">Approval Rate</text>
+<text x="744" y="290" font-family="Arial" font-size="29" font-weight="bold" fill="#ffffff">82.17%</text>
+<rect x="1050" y="175" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="1074" y="230" font-family="Arial" font-size="21" fill="#a0bed7">Approved Default</text>
+<text x="1074" y="290" font-family="Arial" font-size="29" font-weight="bold" fill="#ffffff">4.67%</text>
+<rect x="60" y="395" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="84" y="450" font-family="Arial" font-size="21" fill="#a0bed7">Test Applicants</text>
+<text x="84" y="510" font-family="Arial" font-size="29" font-weight="bold" fill="#ffffff">600</text>
+<rect x="390" y="395" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="414" y="450" font-family="Arial" font-size="21" fill="#a0bed7">Base Default Rate</text>
+<text x="414" y="510" font-family="Arial" font-size="29" font-weight="bold" fill="#ffffff">10.17%</text>
+<rect x="720" y="395" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="744" y="450" font-family="Arial" font-size="21" fill="#a0bed7">Precision / Recall</text>
+<text x="744" y="510" font-family="Arial" font-size="29" font-weight="bold" fill="#ffffff">0.3551 / 0.6230</text>
+<rect x="1050" y="395" width="300" height="180" rx="18" fill="#1b3047" stroke="#406e96" stroke-width="2"/>
+<text x="1074" y="450" font-family="Arial" font-size="21" fill="#a0bed7">Segment Gap</text>
+<text x="1074" y="510" font-family="Arial" font-size="29" font-weight="bold" fill="#ffffff">6.10%</text>
+<text x="60" y="680" font-family="Arial" font-size="22" fill="#8cafcd">Continues: credit-risk-early-warning-system (Basel III / IFRS 9 / SHAP / Streamlit)</text>
+<text x="60" y="725" font-family="Arial" font-size="22" fill="#8cafcd">By Yassine Albouchi — AI Operations Product Suite</text></svg>

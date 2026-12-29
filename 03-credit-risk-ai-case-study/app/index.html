@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Risk AI — Model Evaluation &amp; Governance Dashboard</title>
+  <style>
+    :root { --ink: #111827; --muted: #6B7280; --border: #D1D5DB; --surface: #F9FAFB; --bg: #FFFFFF; }
+    * { box-sizing: border-box; }
+    body { font-family: "Inter", "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); margin: 0; padding: 32px 24px; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    .sub { margin: 0; font-size: 13px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 28px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--ink); padding: 14px 16px; }
+    .card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+    .card-val { font-size: 20px; font-weight: 700; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin: 28px 0 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 20px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Credit Risk AI — Test-Set Evaluation &amp; EU AI Act Audit</h1>
+      <p class="sub">Test Set: 600 Synthetic Applicants | Logistic Regression (L2) | Seed: 42</p>
+    </header>
+
+    <section class="grid">
+      <div class="card"><div class="card-label">Test ROC-AUC</div><div class="card-val">0.8449</div></div>
+      <div class="card"><div class="card-label">KS / Gini</div><div class="card-val">0.584 / 0.690</div></div>
+      <div class="card"><div class="card-label">Approval Rate (PD &lt; 0.18)</div><div class="card-val">82.2%</div></div>
+      <div class="card"><div class="card-label">Approved Default Rate</div><div class="card-val">4.67%</div></div>
+      <div class="card"><div class="card-label">Max Segment Gap</div><div class="card-val">6.10%</div></div>
+    </section>
+
+    <h2>Score-Band Calibration (Test Set)</h2>
+    <table>
+      <tr><th>PD Band</th><th>Applicants</th><th>Avg Predicted PD</th><th>Observed Default Rate</th></tr>
+      <tr><td>0.00-0.05</td><td>328</td><td>1.97%</td><td>2.13%</td></tr>
+<tr><td>0.05-0.10</td><td>97</td><td>7.24%</td><td>6.19%</td></tr>
+<tr><td>0.10-0.18</td><td>68</td><td>13.14%</td><td>14.71%</td></tr>
+<tr><td>0.18-0.30</td><td>49</td><td>23.70%</td><td>22.45%</td></tr>
+<tr><td>0.30-1.00</td><td>58</td><td>48.76%</td><td>46.55%</td></tr>
+    </table>
+
+    <h2>Threshold Trade-Off (LGD=60%, Margin=8% Hypotheses)</h2>
+    <table>
+      <tr><th>Cutoff</th><th>Approval Rate</th><th>Expected Loss</th><th>Net Portfolio Value</th></tr>
+      <tr><td>PD &lt; 0.10</td><td>70.8% (425)</td><td>EUR 116,063.81</td><td>EUR 460,028.82</td></tr>
+<tr><td>PD &lt; 0.12</td><td>75.3% (452)</td><td>EUR 150,890.33</td><td>EUR 471,097.40</td></tr>
+<tr><td>PD &lt; 0.15</td><td>79.3% (476)</td><td>EUR 175,348.81</td><td>EUR 482,744.40</td></tr>
+<tr><td>PD &lt; 0.18</td><td>82.2% (493)</td><td>EUR 236,598.05</td><td>EUR 438,438.50</td></tr>
+<tr><td>PD &lt; 0.22</td><td>85.2% (511)</td><td>EUR 263,073.21</td><td>EUR 437,662.26</td></tr>
+<tr><td>PD &lt; 0.28</td><td>88.8% (533)</td><td>EUR 324,525.15</td><td>EUR 405,461.28</td></tr>
+    </table>
+
+    <h2>Fairness Slicing by Synthetic Segment (Post-Hoc Only)</h2>
+    <table>
+      <tr><th>Segment</th><th>Count</th><th>Approval Rate</th><th>Overall Default Rate</th><th>Approved Default Rate</th></tr>
+      <tr><td>Segment A</td><td>292</td><td>85.27%</td><td>8.90%</td><td>3.61%</td></tr>
+<tr><td>Segment B</td><td>188</td><td>79.26%</td><td>13.30%</td><td>7.38%</td></tr>
+<tr><td>Segment C</td><td>120</td><td>79.17%</td><td>8.33%</td><td>3.16%</td></tr>
+    </table>
+
+    <h2>Top Adverse Reason Codes (n=107 Flagged/Declined)</h2>
+    <table>
+      <tr><th>Reason Code</th><th>Occurrences in Top-2 Drivers</th></tr>
+      <tr><td>Short Credit History Length</td><td>58</td></tr>
+<tr><td>Recent 12-Month Late Payments</td><td>53</td></tr>
+<tr><td>Elevated Debt-to-Income Ratio</td><td>29</td></tr>
+<tr><td>Low Declared Annual Income</td><td>29</td></tr>
+<tr><td>High Revolving Credit Utilization</td><td>16</td></tr>
+<tr><td>Non-Permanent Employment Type</td><td>15</td></tr>
+    </table>
+  </div>
+</body>
+</html>

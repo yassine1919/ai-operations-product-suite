@@ -1,0 +1,8 @@
+graph TD
+    A["Synthetic Applicant Ingestion (app/data/applicants.csv)"] --> B["Leakage-Safe Feature Prep (Train-Only Mean/Std Standardization)"]
+    B --> C["Interpretable Logistic Regression (PD Score 0.00-1.00)"]
+    C --> D["Policy & Threshold Engine (Auto-Approve < 0.15 | Review 0.15-0.25 | Decline > 0.25)"]
+    C --> E["Exact Linear Reason Codes (Top Adverse Feature Contributions)"]
+    D --> F["Human-in-the-Loop Underwriter Override (EU AI Act Art. 14)"]
+    E --> F
+    F --> G["Immutable Audit Trail & Post-Hoc Fairness Slicing (segment_code A/B/C)"]
