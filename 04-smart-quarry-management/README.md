@@ -2,6 +2,9 @@
 
 **Origin:** Modern Python + SQLite + SCADA digital-twin re-implementation of **Yassine Albouchi's 2019–2020 Mechatronics Engineering final project at TAIMET Industry** (Industrial Production Supervision for Quarries).  
 **Stack:** Python 3 (Standard Library Only) + SQLite 3 + Dark-Theme SCADA HTML5/SVG  
+**New to the system?** Read the plain-English walkthrough in [System Explained](./docs/system-explained.md) and view the [System Overview Diagram](./diagrams/system-overview.mmd).
+
+> **At a Glance:** Smart Quarry Management connects five critical quarry operations—truck weighbridge gates with RFID verification, conveyor belt crushing throughput, RFID-controlled diesel fueling, Siemens electrical power monitoring, and a central alarm dashboard—into a single automated system. Instead of relying on paper tickets and end-of-month spreadsheets, plant managers can see in real time how many tonnes were crushed and shipped, how much electricity and fuel each tonne consumed, and which equipment anomalies require immediate action.
 
 ![Smart Quarry SCADA Dashboard](./screenshots/dashboard.svg)
 
@@ -48,6 +51,8 @@ Open `app/index.html` in any browser to inspect the interactive dark-theme SCADA
 
 | Artifact | Purpose | Link |
 | :--- | :--- | :--- |
+| **System Explained** | Plain-English guide to the 5 modules, data flow, KPIs, and TAIMET vs. prototype. | [docs/system-explained.md](./docs/system-explained.md) |
+| **System Overview Diagram** | At-a-glance Mermaid flowchart of all 5 modules and outputs. | [diagrams/system-overview.mmd](./diagrams/system-overview.mmd) |
 | **System Architecture** | Original TAIMET LabVIEW/SQL Server stack vs. modern SQLite/SCADA prototype. | [docs/architecture.md](./docs/architecture.md) |
 | **Architecture Diagram** | Mermaid `graph TD` from field sensors/Modbus to SCADA alarms & HMI. | [diagrams/architecture.mmd](./diagrams/architecture.mmd) |
 | **Business Case** | Quarry B2B market, leakage/energy/downtime value, pricing & ROI hypotheses. | [docs/business-case.md](./docs/business-case.md) |

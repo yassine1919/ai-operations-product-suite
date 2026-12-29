@@ -1,0 +1,28 @@
+flowchart LR
+    subgraph M1_4["Quarry Field Modules (5-Minute / Event Feeds)"]
+        M1["1. Weighbridge + RFID/BT Gate<br/>(Tare, Gross, Net Tonnes, Tag Check)"]
+        M2["2. Conveyor Belt Scale (T/H)<br/>(Throughput, Crusher Load, Jam State)"]
+        M3["3. RFID Fuel Dispenser<br/>(Liters, Equipment ID, Operator Tag)"]
+        M4["4. Siemens PAC3200 (Modbus)<br/>(kW, kWh, Power Factor, Voltage)"]
+    end
+
+    subgraph M5["5. Central Supervision & Anomaly Engine"]
+        ING["Ingestion & Validation<br/>(LabVIEW -> Python Digital Twin)"]
+        ALM["Threshold Alarm Rules<br/>(Overload, Jam, PF < 0.85, Fuel Spike)"]
+        DB[("Relational Store<br/>(SQL Server -> SQLite quarry.db)")]
+    end
+
+    subgraph OUT["Executive & Operator Outputs"]
+        HMI["Dark SCADA Web Dashboard<br/>(app/index.html & dashboard.svg)"]
+        KPI["Verified Weekly KPIs<br/>(6,352 t | 92.2% Uptime | 1.88 kWh/t | 0.98 L/t)"]
+    end
+
+    M1 --> ING
+    M2 --> ING
+    M3 --> ING
+    M4 --> ING
+    ING --> ALM
+    ING --> DB
+    ALM --> DB
+    DB --> HMI
+    DB --> KPI
