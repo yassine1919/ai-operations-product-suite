@@ -1,0 +1,44 @@
+graph TD
+    subgraph Field["Field Sensors & Industrial Protocols (TAIMET Design)"]
+        F1["Weighbridge Load Cells + RFID/Bluetooth Gate"]
+        F2["Conveyor Mass-Flow Scale (T/H) + Crusher PLC"]
+        F3["RFID Fuel Dispenser (Diesel)"]
+        F4["Siemens PAC3200 Analyzer (Modbus TCP)"]
+    end
+
+    subgraph Edge["Supervision & Anomaly Engine (LabVIEW -> Python Digital Twin)"]
+        E1["Telemetry Ingestion & Schema Validation (app/simulate.py)"]
+        E2["Real-Time Anomaly Rules (Overload, Tare Drift, Jam, PF < 0.85, Fuel Spike)"]
+    end
+
+    subgraph Storage["Relational Store (SQL Server -> SQLite)"]
+        S1["weighbridge_events"]
+        S2["conveyor_telemetry"]
+        S3["fuel_dispense"]
+        S4["energy_pac3200"]
+        S5["anomalies (SCADA Alarm Log)"]
+    end
+
+    subgraph HMI["SCADA Reporting & Remote Web Access"]
+        H1["Console KPI Report (app/report.py)"]
+        H2["Dark-Theme SCADA Dashboard (app/index.html & screenshots/dashboard.svg)"]
+    end
+
+    F1 --> E1
+    F2 --> E1
+    F3 --> E1
+    F4 --> E1
+
+    E1 --> S1
+    E1 --> S2
+    E1 --> S3
+    E1 --> S4
+    E1 --> E2
+    E2 --> S5
+
+    S1 --> H1
+    S2 --> H1
+    S3 --> H1
+    S4 --> H1
+    S5 --> H1
+    H1 --> H2
