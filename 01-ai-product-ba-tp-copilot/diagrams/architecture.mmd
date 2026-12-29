@@ -1,0 +1,27 @@
+graph TD
+    subgraph CCaaS["CCaaS & Ingestion Boundary"]
+        A["Genesys / Avaya Live Stream (Voice STT & Chat)"] --> B["PII / PCI-DSS Redaction Gateway (Presidio + Regex)"]
+        K["Knowledge Sources (Confluence, PDF SOPs, CRM Tickets)"] --> L["Structure-Aware Chunker (400-512 Tokens + Tenant Metadata)"]
+        L --> M["Multilingual Embedder & BM25 Indexer"]
+    end
+
+    subgraph Retrieval["Multi-Tenant Hybrid Retrieval"]
+        B --> C["Session State & Intent Classifier (Redis TTL + 8B Model)"]
+        C --> D["Pre-Filtered Hybrid Search (tenant_id Isolation: Vector + BM25 RRF)"]
+        M --> D
+        D --> E["Cross-Encoder Reranker (Top-3 Chunks, Threshold >= 0.65)"]
+    end
+
+    subgraph Orchestrator["LLM Orchestrator & Guardrails"]
+        E -->|Score >= 0.65| F["Grounded LLM Synthesis (ZDR VPC + Inline Citations)"]
+        E -->|Score < 0.65| G["Fallback: Suppress Synthesis & Prompt Manual Escalation"]
+        F --> H["Post-Inference Guardrails (Citation Check, NLI Groundedness, Policy Filter)"]
+    end
+
+    subgraph Workspace["Agent UI & CRM Integration (HITL)"]
+        H --> I["Agent Assist UI (Cited Policy Cards + Thumbs Up/Down Feedback)"]
+        G --> I
+        C -->|Interaction Ended| J["ACW Wrap-Up Summarizer & Disposition Recommender"]
+        J --> I
+        I -->|Explicit Agent Confirm & Save| N["Salesforce / Zendesk CRM + Immutable Audit Log"]
+    end
